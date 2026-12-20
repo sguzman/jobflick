@@ -343,3 +343,11 @@ The optional origin_tab_id belongs to the *submission transport*, not the YAML d
 The executable supports jobflick native-host. Chromium starts this user-local host only when an authorized extension calls it. The host accepts one length-prefixed JSON request, returns one length-prefixed JSON response, and exits. Supported actions: validate_spec, submit_spec, inspect, show, cancel. Validation applies the same Execarium + Fish + working-directory policy without executing anything. Only submit_spec enqueues work. The preexisting private daemon socket and durable queue remain the source of truth.
 
 Register the installed host explicitly after installing the browser extension using the companion install script in script-monkey/extensions/jobflick-bridge, with that extension's ID. No HTTP server, clipboard monitoring, automatic shell execution, or browser profile manipulation is installed by Jobflick.
+
+## Nix
+
+The x86_64-linux flake exports a build-only default package, a package check,
+and a development shell. Run `nix build` or `nix flake check` from the checkout.
+The build uses the Git revision in Cargo.lock for Execarium. It does not
+install or restart the user daemon. Desktop runtime behavior still needs
+verification on the target machine.
